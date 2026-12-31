@@ -11,8 +11,12 @@
     const config = body.getAttribute("data-theme");
 
     const getThemeState = () => {
-        const lsState = localStorage.getItem(LS_THEME_KEY);
-        if (lsState) return lsState;
+        try {
+            const saved = localStorage.getItem(LS_THEME_KEY);
+            if (saved === THEMES.LIGHT || saved === THEMES.DARK) return saved;
+        } catch {
+            // Storage can be blocked by browser privacy settings.
+        }
 
         let state;
         switch (config) {
@@ -46,14 +50,16 @@
     // init theme ASAP, then do the rest.
     initTheme(getThemeState());
     requestAnimationFrame(() => body.classList.remove("notransition"))
-    const toggleTheme = () => {
-        const state = getThemeState();
-        if (state === THEMES.DARK) {
-            localStorage.setItem(LS_THEME_KEY, THEMES.LIGHT);
-            initTheme(THEMES.LIGHT);
-        } else if (state === THEMES.LIGHT) {
-            localStorage.setItem(LS_THEME_KEY, THEMES.DARK);
-            initTheme(THEMES.DARK);
+    const toggleTheme = (event) => {
+        event.preventDefault();
+        const next = document.documentElement.classList.contains(THEMES.DARK)
+            ? THEMES.LIGHT
+            : THEMES.DARK;
+        initTheme(next);
+        try {
+            localStorage.setItem(LS_THEME_KEY, next);
+        } catch {
+            // Keep the selected theme for this page even without storage.
         }
     };
 
@@ -61,7 +67,7 @@
         // Theme switch
         const lamp = document.getElementById("mode");
 
-        lamp.addEventListener("click", () => toggleTheme());
+        lamp.addEventListener("click", toggleTheme);
 
         // Blur the content when the menu is open
         const cbox = document.getElementById("menu-trigger");
