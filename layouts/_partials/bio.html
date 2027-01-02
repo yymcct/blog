@@ -1,8 +1,10 @@
 {{ $pine := (resources.Get "pine.png").Resize "836x webp q90" }}
+{{ $night := (resources.Get "pine-night.png").Resize "1200x webp q88" }}
 <header class="intro">
     <div>
         <h1>{{ site.Params.author.intro }}</h1>
         <p>{{ site.Params.author.description }}</p>
     </div>
-    <img class="ink" src="{{ $pine.RelPermalink }}" width="{{ $pine.Width }}" height="{{ $pine.Height }}" alt="">
+    <img class="ink ink-day" src="{{ $pine.RelPermalink }}" width="{{ $pine.Width }}" height="{{ $pine.Height }}" alt="">
+    <img class="ink ink-night" src="{{ $night.RelPermalink }}" width="{{ $night.Width }}" height="{{ $night.Height }}" alt="">
 </header>

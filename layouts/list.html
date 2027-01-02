@@ -3,7 +3,9 @@
     <header class="archive-heading">
         <h1>{{ .Title }}</h1>
         {{ $mountains := (resources.Get "mountains.png").Resize "886x webp q90" }}
-        <img class="ink" src="{{ $mountains.RelPermalink }}" width="{{ $mountains.Width }}" height="{{ $mountains.Height }}" alt="">
+        {{ $night := (resources.Get "mountains-night.png").Resize "1200x webp q88" }}
+        <img class="ink ink-day" src="{{ $mountains.RelPermalink }}" width="{{ $mountains.Width }}" height="{{ $mountains.Height }}" alt="">
+        <img class="ink ink-night" src="{{ $night.RelPermalink }}" width="{{ $night.Width }}" height="{{ $night.Height }}" alt="">
     </header>
     <main class="page-content" aria-label="文章列表">
         {{ range .Pages.GroupByDate "2006" }}
