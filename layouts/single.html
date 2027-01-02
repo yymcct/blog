@@ -1,0 +1,26 @@
+{{ define "main" }}
+<div class="wrapper post reading-page{{ if eq .RelPermalink "/about/" }} about-page{{ end }}">
+    <main class="page-content" aria-label="正文">
+        <article>
+            <header class="header">
+                <h1 class="header-title">
+                    {{ $parts := split .Title "：" }}
+                    {{ if and (eq .Section "posts") (eq (len $parts) 2) }}
+                        <span>{{ index $parts 0 }}</span>{{ index $parts 1 }}
+                    {{ else }}
+                        {{ .Title }}
+                    {{ end }}
+                </h1>
+                {{ with .Date }}
+                <div class="post-meta">
+                    <time datetime="{{ .Format "2006-01-02" }}" itemprop="datePublished">{{ .Format site.Params.dateFormat }}</time>
+                </div>
+                {{ end }}
+            </header>
+            {{ partial "toc.html" . }}
+            <div class="page-content">{{ .Content }}</div>
+        </article>
+        {{ partial "comments.html" . }}
+    </main>
+</div>
+{{ end }}

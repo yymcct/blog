@@ -17,7 +17,7 @@ url = "https://x.com/yymcct"
   sitename = "CodeWeng Blog"
   mainSections = ["posts"]
   goToTop = true
-  dateFormat = "2006/01/02"
+  dateFormat = "2006.01.02"
   rssFeedDescription = "summary"
   description = "CodeWeng 的技术博客，记录 AI Agent、后端工程、开发工具和软件设计思考。"
 
@@ -42,5 +42,5 @@ weight = 40
 [params.author]
 name = "CodeWeng"
 avatar = "avatar.jpg"
-intro = "CodeWeng — Builder & Explorer"
-description = "Software Engineer · Lifelong Learner"
+intro = "从一个\n问题开始"
+description = "关于软件、嵌入式系统和一些小实验"

@@ -1,0 +1,18 @@
+<header class="site-header">
+    <nav aria-label="主导航">
+        <a class="brand" href="{{ site.Home.RelPermalink }}">
+            <img src="{{ (resources.Get "lollipop.png").RelPermalink }}" width="44" height="53" alt="">
+            {{ site.Params.author.name }}
+        </a>
+        <div class="navigation">
+            {{ range site.Menus.main }}
+                {{ $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
+                <a class="menu-link{{ if $active }} active{{ end }}" href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+            {{ end }}
+            <button id="mode" type="button" aria-label="切换深浅主题">
+                <span class="mode-moon" aria-hidden="true"></span>
+                {{ partial "svgs/sun.svg" (dict "height" 21 "width" 21 "class" "mode-sunny" "title" "LIGHT") . }}
+            </button>
+        </div>
+    </nav>
+</header>

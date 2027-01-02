@@ -1,0 +1,4 @@
+<article class="post-item">
+    <time datetime="{{ .post.Date.Format "2006-01-02" }}">{{ .post.Date.Format .format }}</time>
+    <h3 class="post-item-title"><a href="{{ .post.RelPermalink }}">{{ .post.Title }}</a></h3>
+</article>

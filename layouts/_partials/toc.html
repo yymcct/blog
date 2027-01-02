@@ -1,0 +1,24 @@
+{{ $sections := slice }}
+{{ range .Fragments.Headings }}
+    {{ if eq .Level 2 }}
+        {{ $sections = $sections | append . }}
+    {{ else if lt .Level 2 }}
+        {{ $sections = $sections | append (where .Headings "Level" 2) }}
+    {{ end }}
+{{ end }}
+{{ $show := ge (len $sections) 5 }}
+{{ if isset .Params "toc" }}
+    {{ $show = .Params.toc }}
+{{ end }}
+{{ if and $show $sections }}
+<details class="toc">
+    <summary>目录</summary>
+    <nav aria-label="目录">
+        <ul>
+            {{ range $sections }}
+            <li><a href="#{{ .ID }}">{{ .Title | plainify }}</a></li>
+            {{ end }}
+        </ul>
+    </nav>
+</details>
+{{ end }}

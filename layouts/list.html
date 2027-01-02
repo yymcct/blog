@@ -1,18 +1,21 @@
-{{- define "main" -}}
+{{ define "main" }}
 <div class="wrapper list-page">
-    <header class="header">
-        <h1 class="header-title">{{ .Title }}</h1>
+    <header class="archive-heading">
+        <h1>{{ .Title }}</h1>
+        {{ $mountains := (resources.Get "mountains.png").Resize "886x webp q90" }}
+        <img class="ink" src="{{ $mountains.RelPermalink }}" width="{{ $mountains.Width }}" height="{{ $mountains.Height }}" alt="">
     </header>
-    <main class="page-content" aria-label="Content">
+    <main class="page-content" aria-label="文章列表">
         {{ range .Pages.GroupByDate "2006" }}
-        {{ $year := .Key }}
-        <h2 class="post-year">{{ $year }}</h2>
-
-        {{ range .Pages }}
-        {{ partial "postCard" . }}
-        {{ end }}
-
+        <section class="archive-year">
+            <h2 class="post-year">{{ .Key }}</h2>
+            <div>
+                {{ range .Pages }}
+                    {{ partial "post-row" (dict "post" . "format" "01.02") }}
+                {{ end }}
+            </div>
+        </section>
         {{ end }}
     </main>
 </div>
-{{- end -}}
+{{ end }}
