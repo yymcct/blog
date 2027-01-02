@@ -63,7 +63,7 @@
         }
     };
 
-    window.addEventListener("DOMContentLoaded", () => {
+    const bindControls = () => {
         // Theme switch
         const lamp = document.getElementById("mode");
 
@@ -77,5 +77,11 @@
             if (this.checked) return area.classList.add("blurry");
             area.classList.remove("blurry");
         });
-    });
+    };
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bindControls, { once: true });
+    } else {
+        bindControls();
+    }
 })();

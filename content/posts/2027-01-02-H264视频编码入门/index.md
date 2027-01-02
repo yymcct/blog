@@ -3,7 +3,7 @@ title = 'H.264 视频编码入门：一段视频是怎么变小的？'
 slug = 'h264-video-encoding-introduction'
 description = '从红蓝条纹和滚动的红球出发，理解 YUV、I 帧、P 帧、B 帧、IDR 和 CABAC，再用 FFmpeg 逐帧观察编码结果。'
 date = 2027-01-02T14:59:50+08:00
-draft = true
+draft = false
 +++
 
 你用手机拍了两秒钟。桌上有一颗红球，从左边滚到右边。手机架在支架上，背景是一面白墙。
